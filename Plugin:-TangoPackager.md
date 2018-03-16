@@ -8,6 +8,7 @@ The documentation of the `TangoPackager` plugin that can handle the 5GTANGO pack
 
 1. Extract ZIP file to a temporary working folder
 1. Collect all information about the package
+    1. Validate `NAPD.yaml` against its schema (if available)
     1. Order of information gathering: `TOSCA.meta` overwritten by `ETSI manifest (e.g.g mynsd.mf)` overwritten by `NAPD.yaml`. This means that information in the `NAPD.yaml` has the highest priority and redundant information is overwritten by the content of the `NAPD.yaml`.
     1. Assert that a minimum set of meatdata is available. If not: Abort with malformed pkg error.
 1. Validate checksums (if enabled: abort on missmatch, if disabled: warn on missmatch)
