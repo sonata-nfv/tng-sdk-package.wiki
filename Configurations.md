@@ -2,4 +2,5 @@
 
 | Name | Default | Comment |
 |---|---|---|
-|`CATALOGUE_UR`|`http://tng-cat:4011/catalogues/api/v2`| URL to the catalogue enpoint to which package contents are uploaded |
+|`CATALOGUE_URL`|`http://tng-cat:4011/catalogues/api/v2`| URL to the catalogue enpoint to which package contents are uploaded |
+|`SKIP_STORE`| `false` | Disables uploading of artifacts after unpackaging |
