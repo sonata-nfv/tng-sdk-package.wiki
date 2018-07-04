@@ -9,15 +9,15 @@ The packager is a modular component that can be extended to support different pa
 ---
 ## Contents
 
-* [Example: Creating a package](Example:-Creating-a-package)
-* [API documentation](APIs)
-* [Configuration parameters](Configuration)
+* [Example: Creating a package](https://github.com/sonata-nfv/tng-sdk-package/wiki/Example:-Creating-a-package)
+* [API documentation](https://github.com/sonata-nfv/tng-sdk-package/wiki/APIs)
+* [Configuration parameters](https://github.com/sonata-nfv/tng-sdk-package/wiki/Configuration)
 * Packager plugins
-    * [5GTANGO packager](PackagerPlugins:-TangoPackager)
+    * [5GTANGO packager](https://github.com/sonata-nfv/tng-sdk-package/wiki/PackagerPlugins:-TangoPackager)
 * Storage Backends
-    * [5GTANGO catalog backend](StorageBackend:-TangoCatalogBackend)
-    * [5GTANGO local file system project backend](StorageBackend:-TangoProjectFilesystemBackend)
-    * [OpenSource MANO (OSM) northbound interface backend](StorageBackend:-OsmNbiBackend)
+    * [5GTANGO catalog backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-TangoCatalogBackend)
+    * [5GTANGO local file system project backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-TangoProjectFilesystemBackend)
+    * [OpenSource MANO (OSM) northbound interface backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-OsmNbiBackend)
 
 ---
 ## Lead Developers
