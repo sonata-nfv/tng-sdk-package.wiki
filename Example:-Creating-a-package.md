@@ -38,7 +38,9 @@ Output:      eu.5gtango.5gtango-project-sample.0.1.tgo
 Error:       None
 Result:      Success.
 ===============================================================================
+```
 
+```sh
 # package a project and specify the output file
 tng-pkg -p misc/5gtango_ns_project_example1 -o mypkg.tgo
 
