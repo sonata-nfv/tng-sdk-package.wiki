@@ -6,8 +6,7 @@ To notify a client about the end of an unpackaging process or an error, we use a
 
 We use Swagger (OpenAPI) to specify and document the REST API of the packager. This documentation is *automatically generated* from the Python code and models without any additional human interaction. This ensures that the documentation is always in sync with the code.
 
-You can find it here:
-### [REST API specification](http://swagger.peuster.de/?url=https://raw.githubusercontent.com/sonata-nfv/tng-sdk-package/master/doc/rest_api_model.json)
+You can find it here: [**REST API specification**](http://swagger.peuster.de/?url=https://raw.githubusercontent.com/sonata-nfv/tng-sdk-package/master/doc/rest_api_model.json)
 
 ## API Overview
 
