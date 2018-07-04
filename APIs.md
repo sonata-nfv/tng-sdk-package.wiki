@@ -47,3 +47,27 @@ python misc/callback_mock.py
 
 Now the following unpackaging examples can be performed:
 
+### Example 1: Unpack a valid package
+
+#### Request
+```sh
+curl -X POST -v -H "Content-Type: multipart/form-data" \
+    -F callback_url="http://127.0.0.1:8000/api/v1/packages/on-change" \
+    -F package="@misc/5gtango-ns-package-example.tgo" \
+    http://127.0.0.1:5099/api/v1/packages
+```
+
+#### Response
+```
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 119
+Body:
+{
+    "package_process_uuid": "e141bb04-bb11-4913-8f14-823b398ab8b6",
+    "status": "running",
+    "error_msg": null
+}
+```
+
+#### Callback
