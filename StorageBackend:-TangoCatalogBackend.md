@@ -1,5 +1,7 @@
-todo
+This storage backen plugin is able to push all unpackaged artifacts to an instance of [`tng-cat`](https://github.com/sonata-nfv/tng-cat) which is specified by the `CATALOGUE_URL` environment variable.
 
+## Implementation
+To communicate with [`tng-cat`](https://github.com/sonata-nfv/tng-cat), we use the REST APIs offered by the catalogs. Before the packager starts to upload the artifacts from the package, it checks if there is already a package with the same `vendor.name.version` triple in the catalog. If so, the packager will abort the uploading procedure and return with a warning that the package already exists.
 
 ## Unpackaging and uploading procedure
 
