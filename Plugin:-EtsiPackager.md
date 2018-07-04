@@ -1,1 +1,0 @@
-The documentation of the EtsiPackager plugin that can handle ETSI's VNF package format.
