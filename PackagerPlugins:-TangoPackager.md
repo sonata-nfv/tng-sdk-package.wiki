@@ -2,9 +2,7 @@
 
 The documentation of the `TangoPackager` plugin that can handle the 5GTANGO package format.
 
-## Unpackaging
-
-### Procedure
+## Unpackaging Procedure
 
 1. Extract ZIP file to a temporary working folder
 1. Collect all information about the package
@@ -17,9 +15,14 @@ The documentation of the `TangoPackager` plugin that can handle the 5GTANGO pack
     1.  Catalogue backend will upload the files
 1. Generate result information (e.g. metadate containing links to artifacts)
 
-### Notes
+## Packaging Procedure
 
-- none
-
-
-## Packaging
+1. find and load project.yml
+1. create NAPDR for the new package
+1. create a tmp. working directory
+1. generate package directory tree
+1. copy project files and artifacts to temp filder
+1. generate/write NAPD
+1. generate/write ETSI MF
+1. generate/write TOSCA meta data
+1. zip and write package
