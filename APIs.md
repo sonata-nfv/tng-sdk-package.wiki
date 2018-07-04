@@ -74,3 +74,61 @@ Body:
 ```json
 {"event_name": "onPackageChangeEvent", "package_id": null, "package_location": null, "package_metadata": {"error": null, "warning": null, "descriptor_schema": "https://raw.githubusercontent.com/sonata-nfv/tng-schema/master/package-specification/napd-schema.yml", "vendor": "eu.5gtango", "name": "ns-package-example", "version": "0.1", "package_type": "application/vnd.5gtango.package.nsp", "maintainer": "Manuel Peuster, Paderborn University", "release_date_time": "2009-01-01T10:01:02Z", "metadata": {"tosca": [{"TOSCA-Meta-Version": "1.0", "CSAR-Version": "1.0", "Created-By": "Manuel Peuster (Paderborn University)", "Entry-Definitions": "Definitions/mynsd.yaml", "Entry-Manifest": "mynsd.mf", "Entry-Change-Log": "ChangeLog.txt", "Entry-Licenses": "Licenses"}, {"Name": "TOSCA-Metadata/NAPD.yaml", "Content-Type": "application/vnd.5gtango.napd"}], "etsi": [{"ns_product_name": "ns-package-example", "ns_provider_id": "eu.5gtango", "ns_package_version": "0.1", "ns_release_date_time": "2009-01-01T10:01:02Z"}, {"Source": "Definitions/mynsd.yaml", "Algorithm": "SHA-256", "Hash": "a3734cb3eeaa18dee2daf7f2538c4c3be185bead6fc5a28729f44bf78f2b8af8"}, {"Source": "Definitions/myvnfd.yaml", "Algorithm": "SHA-256", "Hash": "44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911b"}, {"Source": "Icons/upb_logo.png", "Algorithm": "SHA-256", "Hash": "dd83757e632740f9f390af15eeb8bc25480a0c412c7ea9ac9abbb0e5e025e508"}, {"Source": "Images/mycloudimage.ref", "Algorithm": "SHA-256", "Hash": "e26ff11f2cd2efc1eed3a47a94fccbf6fc8d0c844ff15b65aeb02576c1d02640"}, {"Source": "Licenses/LICENSE", "Algorithm": "SHA-256", "Hash": "179f180ea1630016d585ff32321037b18972d389be0518c0192021286c4898ca"}, {"Source": "Scripts/cloud.init", "Algorithm": "SHA-256", "Hash": "e16360cc3518bde752ac2d506e6bdb6bcb6638a0f94df9ea06975ae910204277"}], "_napd_path": "/var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmp8ry0tkcl/TOSCA-Metadata/NAPD.yaml"}, "package_content": [{"source": "Definitions/mynsd.yaml", "algorithm": "SHA-256", "hash": "a3734cb3eeaa18dee2daf7f2538c4c3be185bead6fc5a28729f44bf78f2b8af8", "content-type": "application/vnd.5gtango.nsd", "tags": ["eu.5gtango"]}, {"source": "Definitions/myvnfd.yaml", "algorithm": "SHA-256", "hash": "44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911b", "content-type": "application/vnd.5gtango.vnfd", "tags": ["eu.5gtango"]}, {"source": "Icons/upb_logo.png", "algorithm": "SHA-256", "hash": "dd83757e632740f9f390af15eeb8bc25480a0c412c7ea9ac9abbb0e5e025e508", "content-type": "image/png"}, {"source": "Images/mycloudimage.ref", "algorithm": "SHA-256", "hash": "e26ff11f2cd2efc1eed3a47a94fccbf6fc8d0c844ff15b65aeb02576c1d02640", "content-type": "application/vnd.5gtango.ref"}, {"source": "Licenses/LICENSE", "algorithm": "SHA-256", "hash": "179f180ea1630016d585ff32321037b18972d389be0518c0192021286c4898ca", "content-type": "text/plain"}, {"source": "Scripts/cloud.init", "algorithm": "SHA-256", "hash": "e16360cc3518bde752ac2d506e6bdb6bcb6638a0f94df9ea06975ae910204277", "content-type": "text/x-shellscript"}], "description": "This is an example 5GTANGO network service package.", "logo": "Icons/upb_logo.png"}, "package_process_status": "success", "package_process_uuid": "8bc03bdd-b577-47bb-8230-436cec766767"}
 ```
+
+### Example 2: Unpack an invalid package
+#### Request
+```sh
+curl -X POST -v -H "Content-Type: multipart/form-data" \
+    -F callback_url="http://127.0.0.1:8000/api/v1/packages/on-change" \
+    -F package="@misc/5gtango-ns-package-example-malformed.tgo" \
+    http://127.0.0.1:5099/api/v1/packages
+```
+#### Response
+```
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 119
+{
+    "package_process_uuid": "c27c03dc-d530-4ff7-9fb0-da412078a243",
+    "status": "running",
+    "error_msg": null
+}
+```
+#### Callback
+```json
+{"event_name": "onPackageChangeEvent", "package_id": null, "package_location": null, "package_metadata": {"error": "Validation of /var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmpc3o95kqf/TOSCA-Metadata/NAPD.yaml failed.", "warning": null, "descriptor_schema": "https://raw.githubusercontent.com/sonata-nfv/tng-schema/master/package-specification/napd-schema.yml", "vendor": null, "name": null, "version": null, "package_type": null, "maintainer": null, "release_date_time": null, "metadata": {}, "package_content": []}, "package_process_status": "failed", "package_process_uuid": "c27c03dc-d530-4ff7-9fb0-da412078a243"}
+```
+
+### Example 3: Unpack a package with bad checksum
+#### Request
+```sh
+curl -X POST -v -H "Content-Type: multipart/form-data" \
+    -F callback_url="http://127.0.0.1:8000/api/v1/packages/on-change" \
+    -F package="@misc/5gtango-ns-package-example-bad-checksum.tgo" \
+    http://127.0.0.1:5099/api/v1/packages
+```
+#### Response
+```
+HTTP/1.0 200 OK
+Content-Type: application/json
+Content-Length: 119
+{
+    "package_process_uuid": "6135eafe-8a5a-438f-aa04-0c789a87aab7",
+    "status": "running",
+    "error_msg": null
+}
+```
+#### Callback
+```json
+{"event_name": "onPackageChangeEvent", "package_id": null, "package_location": null, "package_metadata": {"error": "Checksum mismatch! /var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmpv0c9ay4x/Definitions/myvnfd.yaml(44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911b) != napdr(44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911c)", "warning": null, "descriptor_schema": "https://raw.githubusercontent.com/sonata-nfv/tng-schema/master/package-specification/napd-schema.yml", "vendor": "eu.5gtango", "name": "ns-package-example", "version": "0.1", "package_type": "application/vnd.5gtango.package.nsp", "maintainer": "Manuel Peuster, Paderborn University", "release_date_time": "2009-01-01T10:01:02Z", "metadata": {"tosca": [{"TOSCA-Meta-Version": "1.0", "CSAR-Version": "1.0", "Created-By": "Manuel Peuster (Paderborn University)", "Entry-Definitions": "Definitions/mynsd.yaml", "Entry-Manifest": "mynsd.mf", "Entry-Change-Log": "ChangeLog.txt", "Entry-Licenses": "Licenses"}, {"Name": "TOSCA-Metadata/NAPD.yaml", "Content-Type": "application/vnd.5gtango.napd"}], "etsi": [{"ns_product_name": "ns-package-example", "ns_provider_id": "eu.5gtango", "ns_package_version": "0.1", "ns_release_date_time": "2009-01-01T10:01:02Z"}, {"Source": "Definitions/mynsd.yaml", "Algorithm": "SHA-256", "Hash": "a3734cb3eeaa18dee2daf7f2538c4c3be185bead6fc5a28729f44bf78f2b8af8"}, {"Source": "Definitions/myvnfd.yaml", "Algorithm": "SHA-256", "Hash": "44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911b"}, {"Source": "Icons/upb_logo.png", "Algorithm": "SHA-256", "Hash": "dd83757e632740f9f390af15eeb8bc25480a0c412c7ea9ac9abbb0e5e025e508"}, {"Source": "Images/mycloudimage.ref", "Algorithm": "SHA-256", "Hash": "e26ff11f2cd2efc1eed3a47a94fccbf6fc8d0c844ff15b65aeb02576c1d02640"}, {"Source": "Licenses/LICENSE", "Algorithm": "SHA-256", "Hash": "179f180ea1630016d585ff32321037b18972d389be0518c0192021286c4898ca"}, {"Source": "Scripts/cloud.init", "Algorithm": "SHA-256", "Hash": "e16360cc3518bde752ac2d506e6bdb6bcb6638a0f94df9ea06975ae910204277"}], "_napd_path": "/var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmpv0c9ay4x/TOSCA-Metadata/NAPD.yaml"}, "package_content": [{"source": "Definitions/mynsd.yaml", "algorithm": "SHA-256", "hash": "a3734cb3eeaa18dee2daf7f2538c4c3be185bead6fc5a28729f44bf78f2b8af8", "content-type": "application/vnd.5gtango.nsd", "tags": ["eu.5gtango"]}, {"source": "Definitions/myvnfd.yaml", "algorithm": "SHA-256", "hash": "44fc832e0be9c78d8a59d8b57abd8d8f47e6b2e5e7ed264f111e51d3413f911c", "content-type": "application/vnd.5gtango.vnfd", "tags": ["eu.5gtango"]}, {"source": "Icons/upb_logo.png", "algorithm": "SHA-256", "hash": "dd83757e632740f9f390af15eeb8bc25480a0c412c7ea9ac9abbb0e5e025e508", "content-type": "image/png"}, {"source": "Images/mycloudimage.ref", "algorithm": "SHA-256", "hash": "e26ff11f2cd2efc1eed3a47a94fccbf6fc8d0c844ff15b65aeb02576c1d02640", "content-type": "application/vnd.5gtango.ref"}, {"source": "Licenses/LICENSE", "algorithm": "SHA-256", "hash": "179f180ea1630016d585ff32321037b18972d389be0518c0192021286c4898ca", "content-type": "text/plain"}, {"source": "Scripts/cloud.init", "algorithm": "SHA-256", "hash": "e16360cc3518bde752ac2d506e6bdb6bcb6638a0f94df9ea06975ae910204277", "content-type": "text/x-shellscript"}], "description": "This is an example 5GTANGO network service package.", "logo": "Icons/upb_logo.png"}, "package_process_status": "failed", "package_process_uuid": "6135eafe-8a5a-438f-aa04-0c789a87aab7"}
+```
+
+## Querying the packager status
+
+```sh
+# get status of all known packageing processes
+curl -X GET http://127.0.0.1:5099/api/v1/packages/status
+
+# get status of specific packageing process
+curl -X GET http://127.0.0.1:5099/api/v1/packages/status/<packager_process_uuid>
+```
