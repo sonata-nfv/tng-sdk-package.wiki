@@ -1,3 +1,19 @@
+This storage backend is a special case since it does not interact with any external tool or component. It is the default backen used when the unpackaging functionality is triggered from the command line. Once the package is unpacked, this backend will create a 5GTANGO SDK project in the specified output folder and copy all artifacts to this project. This means that unpackaging with this backend **is the inverse function of the packaging procedure.**
+
+## Sketch
+
+```
+tng-pkg -u misc/5gtango-ns-package-example.tgo -o myworkspace/
+
++---------------+           +-----------+          +-----------------+
+|               |           |           |          |                 |
+|               |           |           |          |                 |
+|   mypkg.tgo   |---------->|  tng-pkg  ---------->|    myproject/   |
+|               |           |           |          |                 |
+|               |           |           |          |                 |
++---------------+           +-----------+          +-----------------+
+
+```
 
 
 ## Example: Locally unpackaging a 5GTANGO package
