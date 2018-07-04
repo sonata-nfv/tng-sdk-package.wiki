@@ -13,7 +13,9 @@ $ tng-prj -p path/to/project
 
 There are several existing project examples available in different repositories:
 
-* xxxx
+* [Basic project example as part of this repository](https://github.com/sonata-nfv/tng-sdk-package/tree/master/misc/5gtango_ns_project_example1)
+* [Different project examples in the official `tng-schema` repository](https://github.com/sonata-nfv/tng-schema/tree/master/package-specification/example-projects)
+* [Official 5GTANGO examples repository](https://github.com/sonata-nfv/tng-examples)
 
 ## Package a project
 
