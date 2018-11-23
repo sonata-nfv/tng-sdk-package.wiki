@@ -4,7 +4,7 @@ This library implements a custom Python logger to produce logs in the 5GTANGO JS
 
 Its implementation was discussed in [issue #128](https://github.com/sonata-nfv/tng-sdk-package/issues/128) and [issue #69](https://github.com/sonata-nfv/tng-slice-mngr/issues/69).
 
-You can find the code in this file: TODO
+You can find the code in this file: https://github.com/sonata-nfv/tng-sdk-package/blob/master/src/tngsdk/package/logger.py
 
 ## Usage
 ### Initialize logger:
