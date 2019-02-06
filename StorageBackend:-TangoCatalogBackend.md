@@ -59,3 +59,17 @@ tng-cat: cat
                                  |                                           |
 
 ```
+
+
+
+## Development
+
+Run catalog locally: `tng-cat`
+```
+docker-compose up
+```
+
+Access and clear database:
+```
+http://127.0.0.1:8081/
+```
