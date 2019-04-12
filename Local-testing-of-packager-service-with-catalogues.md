@@ -18,8 +18,7 @@ pipeline/build/build.sh
 # get IP of your machine on which the dockers run (eg. eth0)
 ifconfig eth0
 # start packager service and point to catalogue
-docker run --rm -d -p 5099:5099 --name tng-sdk-package --env CATALOGUE_URL='http://<your-ip-here>:4011/catalogues/api/v2'
- registry.sonata-nfv.eu:5000/tng-sdk-package
+docker run --rm -it -p 5099:5099 --name tng-sdk-package --env CATALOGUE_URL='http://131.234.242.136:4011/catalogues/api/v2' registry.sonata-nfv.eu:5000/tng-sdk-package
 
 
 ```
