@@ -2,7 +2,7 @@
 2. Setup a local packager in service mode (See [Local Packager Testing](https://github.com/sonata-nfv/tng-sdk-package/wiki/Local-testing-of-packager-service-with-catalogues) )
 3. Upload project: 
 ```sh
-curl -X POST -F project="@misc/5gtango_ns_a10_nginx_zipped_project_example.zip" -F callback_url="<URL>" http://127.0.0.1:5099/api/v1/projects
+curl -X POST -F project="@<zip_file>" -F callback_url="<URL>" http://127.0.0.1:5099/api/v1/projects
 ```
 Return will be the following:
 ```sh
