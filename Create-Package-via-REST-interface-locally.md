@@ -20,6 +20,7 @@ If callback_url is given you will get the following answer after the process is 
  "package_download_link": <URL for package download>}
 ```
 Then you can download the created package.
+
 4. The callback_url is optional. Without it you can get the download link by:
 ```sh
 curl -X GET http://127.0.0.1:5099/api/v1/projects
