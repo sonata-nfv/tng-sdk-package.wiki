@@ -1,3 +1,8 @@
+0. Start packager in service mode
+```sh
+tng-pkg -s
+```
+
 1. Create a zip package of you project.
 2. Setup a local packager in service mode (See [Local Packager Testing](https://github.com/sonata-nfv/tng-sdk-package/wiki/Local-testing-of-packager-service-with-catalogues) )
 3. Upload project: 
