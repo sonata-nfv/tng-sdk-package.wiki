@@ -139,7 +139,7 @@ curl -X POST -F project="@misc/5gtango_ns_a10_nginx_zipped_project_example.zip" 
 #### Callback
 ```sh
 {"event_name": "onPackageChangeEvent",
- 'package_download_link': 'http://0.0.0.0:5099/api/v1/projects/eu.5gtango.a10networks-nginx.0.1.tgo',
+ 'package_download_link': '/api/v1/projects/eu.5gtango.a10networks-nginx.0.1.tgo',
  'package_id': None,
  'package_location': 'packages/eu.5gtango.a10networks-nginx.0.1.tgo',
  'package_metadata': {...},
