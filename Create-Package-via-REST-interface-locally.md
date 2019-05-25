@@ -27,7 +27,7 @@ If callback_url is given you will get the following answer after the process is 
  "package_metadata": <metadata>,
  "package_process_status": <status>,
  "package_process_uuid": <uuid>,
- "package_download_link": <URL for package download>}
+ "package_download_link": <relative URL for package download>}
 ```
 Then you can download the created package.
 
@@ -37,8 +37,8 @@ curl -X GET http://127.0.0.1:5099/api/v1/projects
 ```
 This will return a list of all available packages:
 ```sh
-[{"package_name": <filename 1>, "package_download_link": <download link 1>}, ...
- {"package_name": <filename n>, "package_download_link": <download link n>}]
+[{"package_name": <filename 1>, "package_download_link": <relative download link 1>}, ...
+ {"package_name": <filename n>, "package_download_link": <relative download link n>}]
 ```
 5. It also possible to download the package directly by appending the filename of the created package on to the projects endpoint:
 ```sh
