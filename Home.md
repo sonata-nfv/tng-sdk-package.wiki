@@ -18,6 +18,8 @@ The packager is a modular component that can be extended to support different pa
     * [5GTANGO catalog backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-TangoCatalogBackend)
     * [5GTANGO local file system project backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-TangoProjectFilesystemBackend)
     * [OpenSource MANO (OSM) northbound interface backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-OsmNbiBackend)
+* Other features
+    * [Automated Subfolder Packaging](https://github.com/sonata-nfv/tng-sdk-package/wiki/Automated-Subfolder-Compression)
 
 ---
 ## Lead Developers
