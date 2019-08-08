@@ -9,7 +9,6 @@ The packager is a modular component that can be extended to support different pa
 ---
 ## Contents
 
-* [Example: Creating a package](https://github.com/sonata-nfv/tng-sdk-package/wiki/Example:-Creating-a-package)
 * [API documentation](https://github.com/sonata-nfv/tng-sdk-package/wiki/APIs)
 * [Configuration parameters](https://github.com/sonata-nfv/tng-sdk-package/wiki/Configuration)
 * Packager plugins
@@ -20,6 +19,10 @@ The packager is a modular component that can be extended to support different pa
     * [OpenSource MANO (OSM) northbound interface backend](https://github.com/sonata-nfv/tng-sdk-package/wiki/StorageBackend:-OsmNbiBackend)
 * Other features
     * [Automated Subfolder Packaging](https://github.com/sonata-nfv/tng-sdk-package/wiki/Automated-Subfolder-Compression)
+
+* Examples
+    * [Creating a 5GTANGO package](https://github.com/sonata-nfv/tng-sdk-package/wiki/Example:-Creating-a-package)
+    * [Creating an ONAP package (experimental)](https://github.com/sonata-nfv/tng-sdk-package/wiki/Creating-ONAP-Packages)
 
 ---
 ## Lead Developers
