@@ -73,4 +73,4 @@ files:
   path: Scripts/cloud.init
   type: text/x-shellscript
 ```
-The above example of a project.yml would cause two packages, one network service package and one vnf-package. The files Images/mycloudimage.ref and test will be included to the packages. 
+The above example of a project.yml would cause two packages, one network service package and one vnf-package. The files Images/mycloudimage.ref and test will be included to the packages. mycloudimage.ref will be stored under Artifacts/Deployment/blabla/. test will be stored by default under Artifacts, because the tag "onap-target:<>" ist not set.
