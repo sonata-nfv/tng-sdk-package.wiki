@@ -19,7 +19,27 @@ Result:      Success.
 ```
 As output a folder will be created with the packages within.
 
-Which files are added to a package depends on type and tags set in the project.yml. For each file of type application/vnd.5gtango.nsd a network service package will be created and for each file of type application/vnd.5gtango.vnfd a vnf-package. Files tagged with etsi.osm will be added to all packages into the the root directory, if you do not specify another directory with the tag "osm-target:<path/to/folder>". Other possible tags are etsi.osm.ns (adds a file only to the ns-package), etsi.osm.vnf (adds a file only to all vnf-packages), etsi.osm.vnf.<file_name_of_vnfd> (adds a file only to the vnf-package the according filename of vnf-descriptor).
+Which files are added to a package depends on type and tags set in the project.yml. For each file of type application/vnd.5gtango.nsd a network service package will be created and for each file of type application/vnd.5gtango.vnfd a vnf-package. ns-packages and vnf-packages differ only in the directory tree inside the package.
+```sh
+# ns package tree
+├── eu.5gtango.mixed-ns-package-example.0.1_osm_nsd
+│   ├── checksums.txt
+│   ├── icons
+│   ├── ns_config
+│   ├── osm_nsd.yaml
+│   ├── scripts
+│   └── vnf_config
+# vnf package tree
+├── eu.5gtango.mixed-ns-package-example.0.1_osm_vnfd
+│   ├── charms
+│   ├── checksums.txt
+│   ├── cloud_init
+│   ├── icons
+│   ├── images
+│   ├── osm_vnfd.yaml
+│   └── scripts
+```
+Files tagged with etsi.osm will be added to all packages into the the root directory, if you do not specify another directory with the tag "osm-target:<path/to/folder>". Other possible tags are etsi.osm.ns (adds a file only to the ns-package), etsi.osm.vnf (adds a file only to all vnf-packages), etsi.osm.vnf.<file_name_of_vnfd> (adds a file only to the vnf-package the according filename of vnf-descriptor).
 ```yaml
 descriptor_extension: yml
 version: '0.5'
