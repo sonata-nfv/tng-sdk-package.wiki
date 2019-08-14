@@ -22,7 +22,8 @@ The packager is a modular component that can be extended to support different pa
 
 * Examples
     * [Creating a 5GTANGO package](https://github.com/sonata-nfv/tng-sdk-package/wiki/Example:-Creating-a-package)
-    * [Creating an ONAP package (experimental)](https://github.com/sonata-nfv/tng-sdk-package/wiki/Creating-ONAP-Packages)
+    * [Creating a native OSM package](https://github.com/sonata-nfv/tng-sdk-package/wiki/Creating-OSM-Packages)
+    * [Creating a native ONAP package (experimental)](https://github.com/sonata-nfv/tng-sdk-package/wiki/Creating-ONAP-Packages)
 
 ---
 ## Lead Developers
